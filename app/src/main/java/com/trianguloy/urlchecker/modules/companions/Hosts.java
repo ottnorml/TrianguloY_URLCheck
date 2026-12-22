@@ -5,6 +5,7 @@ import android.app.AlertDialog;
 import android.util.Log;
 import android.util.Pair;
 
+import com.trianguloy.urlchecker.BuildConfig;
 import com.trianguloy.urlchecker.R;
 import com.trianguloy.urlchecker.utilities.generics.JsonCatalog;
 import com.trianguloy.urlchecker.utilities.methods.AndroidUtils;
@@ -76,7 +77,7 @@ public class Hosts {
         }
 
         // iterate for each entry
-        Log.d("HOSTS", "Building mapping");
+        if (BuildConfig.DEBUG) Log.d("HOSTS", "Building mapping");
         progress.setMax(catalog.length());
         for (var label : JavaUtils.toList(catalog.keys())) {
             try {
@@ -90,7 +91,7 @@ public class Hosts {
 
                     progress.setMessage(cntx.getString(R.string.mHosts_buildDownload, label, file));
 
-                    Log.d("HOSTS", "Downloading " + file);
+                    if (BuildConfig.DEBUG) Log.d("HOSTS", "Downloading " + file);
                     HttpUtils.streamFromUrl(file, line -> {
                         var parts = line.replaceAll("#.*", "").trim().split("\\s+");
                         // everything except the first entry is a possible host
@@ -132,13 +133,13 @@ public class Hosts {
 
             progress.increaseProgress();
 
-            Log.d("HOSTS", "Creating entries " + bucket.getValue().size());
+            if (BuildConfig.DEBUG) Log.d("HOSTS", "Creating entries " + bucket.getValue().size());
             new InternalFile(PREFIX + bucket.getKey(), cntx)
                     .set(builder.toString());
         }
 
         // notify finish
-        Log.d("HOSTS", "Built: " + size() + " entries");
+        if (BuildConfig.DEBUG) Log.d("HOSTS", "Built: " + size() + " entries");
         progress.dismiss();
         cntx.runOnUiThread(() -> {
             if (onFinished != null) onFinished.run();

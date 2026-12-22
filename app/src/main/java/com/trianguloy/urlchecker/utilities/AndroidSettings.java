@@ -6,6 +6,7 @@ import android.content.res.Configuration;
 import android.os.Build;
 import android.util.Log;
 
+import com.trianguloy.urlchecker.BuildConfig;
 import com.trianguloy.urlchecker.R;
 import com.trianguloy.urlchecker.fragments.ResultCodeInjector;
 import com.trianguloy.urlchecker.utilities.generics.GenericPref.EnumerationPref;
@@ -73,7 +74,7 @@ public interface AndroidSettings {
 
     /** destroys and recreates the activity (to apply changes) and marks it */
     static void reload(Activity cntx) {
-        Log.d("SETTINGS", "reloading");
+        if (BuildConfig.DEBUG) Log.d("SETTINGS", "reloading");
         cntx.getIntent().putExtra(RELOAD_EXTRA, true); // keep data
         cntx.recreate();
     }

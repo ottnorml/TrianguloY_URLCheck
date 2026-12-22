@@ -10,6 +10,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 
+import com.trianguloy.urlchecker.BuildConfig;
 import com.trianguloy.urlchecker.R;
 import com.trianguloy.urlchecker.activities.ModulesActivity;
 import com.trianguloy.urlchecker.dialogs.MainDialog;
@@ -159,7 +160,7 @@ class UnshortenDialog extends AModuleDialog {
 
             // exit if was canceled
             if (Thread.currentThread().isInterrupted()) {
-                Log.d("THREAD", "Interrupted");
+                if (BuildConfig.DEBUG) Log.d("THREAD", "Interrupted");
                 return;
             }
 
@@ -205,7 +206,7 @@ class UnshortenDialog extends AModuleDialog {
 
             // exit if was canceled
             if (Thread.currentThread().isInterrupted()) {
-                Log.d("THREAD", "Interrupted");
+                if (BuildConfig.DEBUG) Log.d("THREAD", "Interrupted");
                 return;
             }
 

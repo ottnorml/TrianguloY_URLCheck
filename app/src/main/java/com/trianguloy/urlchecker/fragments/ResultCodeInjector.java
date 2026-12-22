@@ -3,6 +3,7 @@ package com.trianguloy.urlchecker.fragments;
 import android.content.Intent;
 import android.util.Log;
 
+import com.trianguloy.urlchecker.BuildConfig;
 import com.trianguloy.urlchecker.utilities.methods.AndroidUtils;
 
 import java.util.ArrayList;
@@ -45,7 +46,7 @@ public class ResultCodeInjector {
         var index = requestCode - RESERVED;
         if (index < 0) {
             // external
-            Log.d("ACTIVITY_RESULT", "External request code (" + requestCode + "), consider using ResultCodeInjector");
+            if (BuildConfig.DEBUG) Log.d("ACTIVITY_RESULT", "External request code (" + requestCode + "), consider using ResultCodeInjector");
             return false;
         }
         if (index >= activityResultListeners.size()) {

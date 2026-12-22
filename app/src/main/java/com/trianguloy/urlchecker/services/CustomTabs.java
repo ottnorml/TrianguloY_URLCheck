@@ -8,6 +8,7 @@ import android.os.IBinder;
 import android.util.Log;
 import android.widget.Toast;
 
+import com.trianguloy.urlchecker.BuildConfig;
 import com.trianguloy.urlchecker.utilities.generics.GenericPref.BoolPref;
 
 /**
@@ -50,7 +51,7 @@ public class CustomTabs extends Service {
     private static final String TAG = "CUSTOMTABS";
 
     private void log(String message) {
-        Log.d(TAG, message);
+        if (BuildConfig.DEBUG) Log.d(TAG, message);
         if (SHOWTOAST_PREF(this).get()) {
             Toast.makeText(this, TAG + ": " + message, Toast.LENGTH_LONG).show();
         }

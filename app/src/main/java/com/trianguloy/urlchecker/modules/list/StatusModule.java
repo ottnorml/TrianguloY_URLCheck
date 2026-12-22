@@ -9,6 +9,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 
+import com.trianguloy.urlchecker.BuildConfig;
 import com.trianguloy.urlchecker.R;
 import com.trianguloy.urlchecker.activities.ModulesActivity;
 import com.trianguloy.urlchecker.dialogs.MainDialog;
@@ -163,7 +164,7 @@ class StatusDialog extends AModuleDialog {
     private void _check(boolean disableUpdates) {
         // get url
         var url = getUrl();
-        Log.d("STATUS", "Checking: " + url);
+        if (BuildConfig.DEBUG) Log.d("STATUS", "Checking: " + url);
         String message;
 
         var redirectionUrl = (String) null;
@@ -175,7 +176,7 @@ class StatusDialog extends AModuleDialog {
             conn.setInstanceFollowRedirects(false);   // Make the logic below easier to detect redirections
             conn.setConnectTimeout(HttpUtils.CONNECT_TIMEOUT);
             var responseCode = conn.getResponseCode();
-            Log.d("RESPONSE_CODE", url + ": " + responseCode);
+            if (BuildConfig.DEBUG) Log.d("RESPONSE_CODE", url + ": " + responseCode);
 
             // prepare message
             message = null;
@@ -215,7 +216,7 @@ class StatusDialog extends AModuleDialog {
 
         // exit if was canceled
         if (Thread.currentThread().isInterrupted()) {
-            Log.d("THREAD", "Interrupted");
+            if (BuildConfig.DEBUG) Log.d("THREAD", "Interrupted");
             return;
         }
 

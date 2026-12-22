@@ -24,6 +24,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.trianguloy.urlchecker.BuildConfig;
 import com.trianguloy.urlchecker.R;
 import com.trianguloy.urlchecker.modules.list.DebugModule;
 import com.trianguloy.urlchecker.utilities.methods.JavaUtils.Consumer;
@@ -48,15 +49,15 @@ public interface AndroidUtils {
         view.setAlpha(enabled ? 1f : 0.35f);
     }
 
-    /** In debug mode, throws an AssertionError, in production just logs it and continues. */
+    /** Reports an error in debug logs and optionally displays a toast. */
     static void assertError(String detailMessage) {
         assertError(detailMessage, null);
     }
 
-    /** In debug mode, throws an AssertionError, in production just logs it and continues. */
+    /** Reports an error in debug logs and optionally displays a toast. */
     static void assertError(String detailMessage, Throwable cause) {
-        // Regardless of settings, log the error
-        Log.d("ASSERT_ERROR", detailMessage, cause);
+        // Log the error only in debug builds
+        if (BuildConfig.DEBUG) Log.d("ASSERT_ERROR", detailMessage, cause);
 
         try {
             // if enabled, show toast
@@ -67,8 +68,8 @@ public interface AndroidUtils {
                 Toast.makeText(cntx, "ERROR: " + detailMessage, Toast.LENGTH_LONG).show();
             }
         } catch (final Throwable e) {
-            // ignore if can't show toast, but at least log it
-            Log.d("ASSERT_ERROR_TOAST", "Can't show toast", e);
+            // ignore if can't show toast, log in debug builds
+            if (BuildConfig.DEBUG) Log.d("ASSERT_ERROR_TOAST", "Can't show toast", e);
         }
     }
 

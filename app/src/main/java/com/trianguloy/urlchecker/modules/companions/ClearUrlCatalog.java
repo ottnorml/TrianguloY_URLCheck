@@ -12,6 +12,7 @@ import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.trianguloy.urlchecker.BuildConfig;
 import com.trianguloy.urlchecker.R;
 import com.trianguloy.urlchecker.activities.JsonEditorInterface;
 import com.trianguloy.urlchecker.utilities.generics.GenericPref.BoolPref;
@@ -272,8 +273,8 @@ public class ClearUrlCatalog implements JsonEditorInterface {
                 lastAuto.set(true);
                 int toast = _updateCatalog();
 
-                // don't show message to user, but log it
-                Log.d("UPDATE", cntx.getString(toast));
+                // don't show message to user, but log it in debug builds
+                if (BuildConfig.DEBUG) Log.d("UPDATE", cntx.getString(toast));
             }).start();
         }
     }
